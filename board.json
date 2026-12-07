@@ -2,28 +2,79 @@
   "owner": "njanagaraj-ai-platform",
   "snapshot": "board.md",
   "repos": [
-    { "name": "platform-shared-services", "area": "Platform" },
-    { "name": "infra-terraform", "area": "Infrastructure" },
-    { "name": "infra-ansible", "area": "Infrastructure" },
-    { "name": "platform-gitops", "area": "Platform" },
-    { "name": "ml-pipeline", "area": "ML" },
-    { "name": "ml-gpu-api", "area": "ML" },
-    { "name": "docs", "area": "Docs" },
-    { "name": ".github", "area": "Org" }
+    {
+      "name": "infra",
+      "area": "Infrastructure"
+    },
+    {
+      "name": "training",
+      "area": "ML"
+    },
+    {
+      "name": "model-service",
+      "area": "ML"
+    },
+    {
+      "name": "handbook",
+      "area": "Docs"
+    },
+    {
+      "name": "planning",
+      "area": "Planning"
+    },
+    {
+      "name": ".github",
+      "area": "Org"
+    }
   ],
   "phases": [
-    { "id": 1, "name": "shared services" },
-    { "id": 2, "name": "cluster" },
-    { "id": 3, "name": "argocd" },
-    { "id": 4, "name": "jupyterhub" },
-    { "id": 5, "name": "mlflow" },
-    { "id": 6, "name": "ci and training" },
-    { "id": 7, "name": "gpu api" },
-    { "id": 8, "name": "airflow" },
-    { "id": 9, "name": "docs and demo" }
+    {
+      "id": 1,
+      "name": "shared services"
+    },
+    {
+      "id": 2,
+      "name": "cluster"
+    },
+    {
+      "id": 3,
+      "name": "argocd"
+    },
+    {
+      "id": 4,
+      "name": "jupyterhub"
+    },
+    {
+      "id": 5,
+      "name": "mlflow"
+    },
+    {
+      "id": 6,
+      "name": "ci and training"
+    },
+    {
+      "id": 7,
+      "name": "gpu api"
+    },
+    {
+      "id": 8,
+      "name": "airflow"
+    },
+    {
+      "id": 9,
+      "name": "docs and demo"
+    }
   ],
-  "weights": [2, 3, 5],
-  "priorities": ["P1", "P2", "P3"],
+  "weights": [
+    2,
+    3,
+    5
+  ],
+  "priorities": [
+    "P1",
+    "P2",
+    "P3"
+  ],
   "labels": {
     "triage": {
       "name": "needs triage",
@@ -40,8 +91,20 @@
       "color": "b60205",
       "description": "Waiting on something outside the issue"
     },
-    "weight": { "prefix": "weight: ", "color": "c5def5", "description": "Size: 2 small, 3 medium, 5 large" },
-    "priority": { "prefix": "priority: ", "color": "e99695", "description": "P1 is most urgent" },
-    "phase": { "prefix": "phase: ", "color": "0e8a16", "description": "Build-order phase" }
+    "weight": {
+      "prefix": "weight: ",
+      "color": "c5def5",
+      "description": "Size: 2 small, 3 medium, 5 large"
+    },
+    "priority": {
+      "prefix": "priority: ",
+      "color": "e99695",
+      "description": "P1 is most urgent"
+    },
+    "phase": {
+      "prefix": "phase: ",
+      "color": "0e8a16",
+      "description": "Build-order phase"
+    }
   }
 }
