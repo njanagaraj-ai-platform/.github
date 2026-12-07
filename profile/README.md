@@ -32,13 +32,11 @@ Full design: [docs/architecture.md](https://github.com/njanagaraj-ai-platform/do
 
 | Area | Repository | Purpose |
 |---|---|---|
-| Docs | [docs](https://github.com/njanagaraj-ai-platform/docs) | Architecture, security model, user guides |
-| Infrastructure | [infra-terraform](https://github.com/njanagaraj-ai-platform/infra-terraform) | VMs, private network, firewall, DNS |
-| Infrastructure | [infra-ansible](https://github.com/njanagaraj-ai-platform/infra-ansible) | Host hardening, Tailscale, kubeadm cluster |
-| Platform | [platform-shared-services](https://github.com/njanagaraj-ai-platform/platform-shared-services) | Keycloak SSO and monitoring stack |
-| Platform | [platform-gitops](https://github.com/njanagaraj-ai-platform/platform-gitops) | ArgoCD apps, Helm values, security policies |
-| ML | [ml-gpu-api](https://github.com/njanagaraj-ai-platform/ml-gpu-api) | GPU training service secured with Keycloak tokens |
-| ML | [ml-pipeline](https://github.com/njanagaraj-ai-platform/ml-pipeline) | PyTorch training code and Airflow pipeline |
+| Planning | [planning](https://github.com/njanagaraj-ai-platform/planning) | Plan, architecture and the issue board |
+| Infrastructure | [infra](https://github.com/njanagaraj-ai-platform/infra) | Lima VM, Ansible, nginx, Keycloak, MLflow and monitoring |
+| ML | [training](https://github.com/njanagaraj-ai-platform/training) | PyTorch training code, tracked in MLflow |
+| ML | [model-service](https://github.com/njanagaraj-ai-platform/model-service) | FastAPI model API secured with Keycloak tokens |
+| Docs | [handbook](https://github.com/njanagaraj-ai-platform/handbook) | User guide |
 
 ## Stack
 
