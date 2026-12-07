@@ -1,0 +1,60 @@
+name: Task
+description: A piece of work for the board. It starts in triage until a person accepts it.
+labels: ["needs triage"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+      description: What to change and why. This text is the issue's current state, so edit it when scope changes.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: How to tell it is finished, as a short checklist.
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: weight
+    attributes:
+      label: Weight
+      description: 2 = a few hours, 3 = about a day, 5 = several days. Bigger than 5? Split it.
+      options: ["2", "3", "5"]
+    validations:
+      required: true
+  - type: input
+    id: sizing
+    attributes:
+      label: Sizing
+      description: One line on why it has that weight.
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: ["P1", "P2", "P3"]
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase
+      description: Build-order phase.
+      options:
+        - 1 shared services
+        - 2 cluster
+        - 3 argocd
+        - 4 jupyterhub
+        - 5 mlflow
+        - 6 ci and training
+        - 7 gpu api
+        - 8 airflow
+        - 9 docs and demo
+  - type: input
+    id: blocked-by
+    attributes:
+      label: Blocked by
+      description: Issues that must close first, e.g. infra-terraform#3, #5
