@@ -1,54 +1,34 @@
 # AI Platform Lab
 
-A small, secure, modular AI platform built entirely as code. Users sign in once, open a notebook, train a model on GPU, track it and deploy it, on infrastructure that can be rebuilt from scratch.
+AI Platform Lab is a small AI platform built as code. It trains an image model, tracks every training run, and serves
+the model through an API that only signed-in clients can call.
 
-> **Status:** in active development. Repositories are made public as each component is completed.
+It runs on one laptop today. An Ansible playbook sets up a Lima VM, and the same playbook will set up a cloud server
+later. The parts are being built one at a time.
 
-## Architecture
-
-```mermaid
-flowchart TB
-  users["Users"] -->|HTTPS| shared
-  users -->|HTTPS| k8s
-  subgraph shared["Shared services server"]
-    kc["Keycloak SSO"]
-    mon["Grafana · Prometheus · Loki"]
-  end
-  subgraph k8s["Kubernetes cluster (kubeadm, EU cloud)"]
-    argo["ArgoCD"]
-    jh["JupyterHub"]
-    mlf["MLflow"]
-    af["Airflow"]
-  end
-  gpu["GPU training API"]
-  af -.->|Tailscale + token| gpu
-  jh -->|OIDC| kc
-  mlf -->|OIDC| kc
-```
-
-Full design: [docs/architecture.md](https://github.com/njanagaraj-ai-platform/docs/blob/main/docs/architecture.md)
+The [handbook](https://njanagaraj-ai-platform.github.io/handbook/) shows the design and how to use the platform.
 
 ## Repositories
 
-| Area | Repository | Purpose |
-|---|---|---|
-| Docs | [docs](https://github.com/njanagaraj-ai-platform/docs) | Architecture, security model, user guides |
-| Infrastructure | [infra-terraform](https://github.com/njanagaraj-ai-platform/infra-terraform) | VMs, private network, firewall, DNS |
-| Infrastructure | [infra-ansible](https://github.com/njanagaraj-ai-platform/infra-ansible) | Host hardening, Tailscale, kubeadm cluster |
-| Platform | [platform-shared-services](https://github.com/njanagaraj-ai-platform/platform-shared-services) | Keycloak SSO and monitoring stack |
-| Platform | [platform-gitops](https://github.com/njanagaraj-ai-platform/platform-gitops) | ArgoCD apps, Helm values, security policies |
-| ML | [ml-gpu-api](https://github.com/njanagaraj-ai-platform/ml-gpu-api) | GPU training service secured with Keycloak tokens |
-| ML | [ml-pipeline](https://github.com/njanagaraj-ai-platform/ml-pipeline) | PyTorch training code and Airflow pipeline |
+| Repository | What it holds |
+|---|---|
+| [infra](https://github.com/njanagaraj-ai-platform/infra) | The Ansible playbook and Lima VM, with nginx, Keycloak, MLflow, Prometheus and Grafana |
+| [training](https://github.com/njanagaraj-ai-platform/training) | PyTorch training code, tracked in MLflow |
+| [model-service](https://github.com/njanagaraj-ai-platform/model-service) | A FastAPI service that serves the model, secured with Keycloak tokens |
+| [handbook](https://github.com/njanagaraj-ai-platform/handbook) | The source of the handbook |
 
-## Stack
+## Built with
 
-Terraform · Ansible · Kubernetes (kubeadm) · ArgoCD · Helm · Keycloak · JupyterHub · MLflow · Airflow · PyTorch · FastAPI · Prometheus · Grafana · Loki · Tailscale · GitHub Actions
+Lima, Ansible, Docker Compose, nginx, Keycloak, Postgres, MLflow, PyTorch, FastAPI, Prometheus, Grafana, kind and
+GitHub Actions.
 
-## Security by design
+## Security rules
 
-- Only HTTPS (443) is public. SSH, the Kubernetes API and admin consoles are reachable over Tailscale only.
-- Single sign-on through Keycloak, with least-privilege roles for every app.
-- No secrets in Git: encrypted with SOPS, scanned with gitleaks and GitHub push protection.
-- Restricted pod security, default-deny network policies and image scanning with Trivy.
-- GitOps pull model: CI never holds cluster credentials.
-- EU-hosted infrastructure and synthetic or public data only.
+These rules apply to every part of the platform:
+
+- nginx is the only way in, and it serves HTTPS only.
+- The model API accepts only requests that carry a valid Keycloak token.
+- Secrets never go in Git. gitleaks and GitHub push protection check for them.
+- Containers run as a normal user, not root.
+- Container images and GitHub Actions are pinned to exact versions.
+- The platform uses only public or synthetic data.
