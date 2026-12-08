@@ -28,7 +28,7 @@ These rules apply to every part of the platform:
 
 - nginx is the only way in, and it serves HTTPS only.
 - The model API accepts only requests that carry a valid Keycloak token.
-- Secrets never go in Git. gitleaks and GitHub push protection check for them.
+- Secrets go in Git only when Ansible Vault has encrypted them. gitleaks and GitHub push protection check for plain ones.
 - Containers run as a normal user, not root.
 - Container images and GitHub Actions are pinned to exact versions.
 - The platform uses only public or synthetic data.
