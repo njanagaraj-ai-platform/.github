@@ -4,7 +4,8 @@ AI Platform Lab is a small AI platform built as code. It trains an image model, 
 the model through an API that only signed-in clients can call.
 
 It runs on one laptop today. An Ansible playbook sets up a Lima VM, and the same playbook will set up a cloud server
-later. The parts are being built one at a time.
+later. The first version works end to end: train a model, track it in MLflow, and get predictions from the API with a
+Keycloak token. Prometheus, Grafana and a Kubernetes deployment on kind come next.
 
 The [handbook](https://njanagaraj-ai-platform.github.io/handbook/) shows the design and how to use the platform.
 
@@ -12,15 +13,15 @@ The [handbook](https://njanagaraj-ai-platform.github.io/handbook/) shows the des
 
 | Repository | What it holds |
 |---|---|
-| [infra](https://github.com/njanagaraj-ai-platform/infra) | The Ansible playbook and Lima VM, with nginx, Keycloak, MLflow, Prometheus and Grafana |
+| [infra](https://github.com/njanagaraj-ai-platform/infra) | The Ansible playbook and Lima VM, with nginx, Keycloak, Postgres and MLflow. Prometheus and Grafana come next |
 | [training](https://github.com/njanagaraj-ai-platform/training) | PyTorch training code, tracked in MLflow |
-| [model-service](https://github.com/njanagaraj-ai-platform/model-service) | A FastAPI service that serves the model, secured with Keycloak tokens |
-| [handbook](https://github.com/njanagaraj-ai-platform/handbook) | The source of the handbook |
+| [model-service](https://github.com/njanagaraj-ai-platform/model-service) | A FastAPI service that serves the model, secured with Keycloak tokens. A kind deployment comes next |
+| [handbook](https://github.com/njanagaraj-ai-platform/handbook) | The source of the handbook: architecture, user guide, data protection and next steps |
 
 ## Built with
 
-Lima, Ansible, Docker Compose, nginx, Keycloak, Postgres, MLflow, PyTorch, FastAPI, Prometheus, Grafana, kind and
-GitHub Actions.
+Lima, Ansible, Docker Compose, nginx, Keycloak, Postgres, MLflow, PyTorch, FastAPI and GitHub Actions. Prometheus,
+Grafana and kind come next.
 
 ## Security rules
 
