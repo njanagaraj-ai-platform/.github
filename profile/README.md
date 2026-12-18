@@ -14,15 +14,15 @@ The [handbook](https://njanagaraj-ai-platform.github.io/handbook/) shows the des
 
 | Repository | What it holds |
 |---|---|
-| [infra](https://github.com/njanagaraj-ai-platform/infra) | The Ansible playbook and Lima VM, with nginx, Keycloak, Postgres, MLflow, Prometheus and Grafana |
+| [infra](https://github.com/njanagaraj-ai-platform/infra) | The Ansible playbook and Lima VM, with nginx, Keycloak, Postgres, MLflow, Prometheus and Grafana. Also these repos' GitHub settings, as OpenTofu code |
 | [training](https://github.com/njanagaraj-ai-platform/training) | PyTorch training code, tracked in MLflow |
 | [model-service](https://github.com/njanagaraj-ai-platform/model-service) | A FastAPI service that serves the model, secured with Keycloak tokens |
 | [handbook](https://github.com/njanagaraj-ai-platform/handbook) | The source of the handbook: architecture, user guide, data protection and next steps |
 
 ## Built with
 
-Lima, Ansible, Docker Compose, nginx, Keycloak, Postgres, MLflow, Prometheus, Grafana, PyTorch, FastAPI and GitHub
-Actions.
+Lima, Ansible, Docker Compose, nginx, Keycloak, Postgres, MLflow, Prometheus, Grafana, OpenTofu, PyTorch, FastAPI and
+GitHub Actions.
 
 ## Security rules
 
