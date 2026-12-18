@@ -5,7 +5,7 @@ the model through an API that only signed-in clients can call.
 
 It runs on one laptop today. An Ansible playbook sets up a Lima VM, and the same playbook will set up a cloud server
 later. The first version works end to end: train a model, track it in MLflow, and get predictions from the API with a
-Keycloak token. Prometheus and Grafana come next.
+Keycloak token. Prometheus collects metrics from nginx and the model service, and Grafana comes next.
 
 The [handbook](https://njanagaraj-ai-platform.github.io/handbook/) shows the design and how to use the platform.
 
@@ -13,15 +13,15 @@ The [handbook](https://njanagaraj-ai-platform.github.io/handbook/) shows the des
 
 | Repository | What it holds |
 |---|---|
-| [infra](https://github.com/njanagaraj-ai-platform/infra) | The Ansible playbook and Lima VM, with nginx, Keycloak, Postgres and MLflow. Prometheus and Grafana come next |
+| [infra](https://github.com/njanagaraj-ai-platform/infra) | The Ansible playbook and Lima VM, with nginx, Keycloak, Postgres, MLflow and Prometheus. Grafana comes next |
 | [training](https://github.com/njanagaraj-ai-platform/training) | PyTorch training code, tracked in MLflow |
 | [model-service](https://github.com/njanagaraj-ai-platform/model-service) | A FastAPI service that serves the model, secured with Keycloak tokens |
 | [handbook](https://github.com/njanagaraj-ai-platform/handbook) | The source of the handbook: architecture, user guide, data protection and next steps |
 
 ## Built with
 
-Lima, Ansible, Docker Compose, nginx, Keycloak, Postgres, MLflow, PyTorch, FastAPI and GitHub Actions. Prometheus and
-Grafana come next.
+Lima, Ansible, Docker Compose, nginx, Keycloak, Postgres, MLflow, Prometheus, PyTorch, FastAPI and GitHub Actions.
+Grafana comes next.
 
 ## Security rules
 
